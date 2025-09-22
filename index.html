@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: -1000;
+            object-fit: cover;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -999;
+        }
+
+        #menu {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            z-index: 999;
+            font-size: 24px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #menu.show {
+            opacity: 1;
+        }
+
+        #menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        #menu a:hover {
+            text-decoration: underline;
+        }
+
+        #languageLabel {
+            color: white;
+            font-size: 16px;
+            display: inline-block;
+            margin-right: 25px;
+        }
+
+        #language {
+            font-size: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: black;
+        }
+
+        #language option {
+            color: black;
+        }
+
+        #menu p {
+            color: white;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="menu" class="show">
+        <a href="#" style="font-size: 24px;">LOG IN</a>
+        <p><a href="#" id="guideLink" style="font-size: 24px;" target="_blank">WEB USER GUIDE</a></p>
+        <p><a href="CHANGE_PASSWORD.html" id="changePasswordLink" style="font-size: 24px;">CHANGE PASSWORD</a></p> 
+    </div>
+    <div style="text-align: right;">
+        <label for="language" id="languageLabel" style="font-size: 16px;">CHOOSE LANGUAGE:</label>
+        <select id="language" onchange="changeLanguage(this)" style="font-size: 16px;">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+        </select>
+    </div>
+    <video autoplay muted loop id="video-background" width="700">
+        <source src="YD.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div id="overlay"></div>
+    <script>
+        let timer;
+        const menu = document.getElementById('menu');
+
+        function saveSelectedLanguage(language) {
+            localStorage.setItem('selectedLanguage', language);
+        }
+
+        function showMenu() {
+            clearTimeout(timer);
+            menu.classList.add('show');
+            timer = setTimeout(() => {
+                menu.classList.remove('show');
+            }, 2000); // 2 seconds
+        }
+
+        function changeLanguage(select) {
+            const language = select.value;
+            saveSelectedLanguage(language);
+            location.reload();
+        }
+
+        const savedLanguage = localStorage.getItem('selectedLanguage') || 'vi';
+        const languageSelect = document.getElementById('language');
+        languageSelect.value = savedLanguage;
+
+        if (savedLanguage === 'zh') {
+            document.querySelector('#menu a').textContent = '登录';
+            document.querySelector('#guideLink').textContent = '网站使用指南';
+            document.getElementById('guideLink').setAttribute('href', 'README.txt');
+            document.querySelector('#languageLabel').textContent = '选择语言:';
+            document.querySelector('#changePasswordLink').textContent = '更改密码';
+        } else if (savedLanguage === 'en') {
+            document.querySelector('#guideLink').setAttribute('href', 'README.txt');
+        }
+
+        const loginLink = document.querySelector('a[href="#"]');
+        loginLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            saveSelectedLanguage(languageSelect.value);
+            window.location.href = 'login.html';
+        });
+
+        document.body.addEventListener('mousemove', function () {
+            menu.classList.add('show');
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                menu.classList.remove('show');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

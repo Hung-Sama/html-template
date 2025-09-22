@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTER</title>
+    <style>
+        body {
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            color: #FFD700;
+        }
+        #container {
+            width: 400px;
+            margin: 0 auto;
+            margin-left: 20px;
+        }
+        form {
+            width: 100%;
+        }
+        h2#loginHeader {
+            text-align: center;
+            font-size: 24px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        form input[type="text"],
+        form input[type="password"],
+        form input[type="email"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        form input[type="submit"] {
+            width: 100%; 
+            padding: 10px;
+            font-size: 18px;
+            background-color: #0074D9;
+            color: #FFD700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        form input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .message {
+            color: red;
+            font-size: 24px;
+            text-align: center;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .already-account {
+            text-align: center;
+            color: red;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;"><span id="welcomeText" style="color: red;">WELCOME<br>CUSTOMERS</span></h1>
+    <div id="container">
+        <h2 id="loginHeader">REGISTER</h2>
+        <form action="register.php" method="POST">
+            <input type="hidden" name="lang" id="langInput" value="">
+            <label for="fullname">Fullname：</label>
+            <input type="text" id="fullname" name="fullname" required>
+            <label for="chinese_name">Chinese Name：</label>
+            <input type="text" id="chinese_name" name="chinese_name" required>
+            <label for="branch">Branch：</label>
+            <input type="text" id="branch" name="branch" required>
+            <label for="department">Department：</label>
+            <input type="text" id="department" name="department" required>
+            <label for="position">Position：</label>
+            <input type="text" id="position" name="position" required>
+            <label for="erp_account">ERP Account：</label>
+            <input type="text" id="erp_account" name="erp_account">
+            <label for="email">Email：</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error-message" id="message"></span>
+            <input type="submit" value="REGISTER" id="registerButton">
+        </form>
+        <p class="already-account">已经有账号？ <a href='login.html' id='loginLink'>立即登录</a></p>
+    </div>
+
+    <script>
+        const selectedLanguage = localStorage.getItem('selectedLanguage');
+
+        document.getElementById('langInput').value = selectedLanguage || 'en';
+
+        function changeToChinese() {
+            document.getElementById('welcomeText').innerHTML = '<span style="color: red; font-size: 45px;">歡迎<br>顧客</span>';
+            document.getElementById('loginHeader').innerHTML = "注册";
+            document.querySelector('label[for="fullname"]').innerHTML = "中文名：";
+            document.querySelector('label[for="chinese_name"]').innerHTML = "越南名/ 英文名：";
+            document.querySelector('label[for="branch"]').innerHTML = "分支机构：";
+            document.querySelector('label[for="department"]').innerHTML = "部门/ 单位：";
+            document.querySelector('label[for="position"]').innerHTML = "职位：";
+            document.querySelector('label[for="erp_account"]').innerHTML = "ERP账号：";
+            document.querySelector('label[for="email"]').innerHTML = "邮箱：";
+            document.getElementById('registerButton').value = "注册";
+            document.querySelector('.already-account').innerHTML = "已经有账号？ <a href='login.html' id='loginLink'>立即登录</a>";
+        }
+
+        function changeToEnglish() {
+            document.getElementById('welcomeText').innerHTML = '<span style="color: red; font-size: 45px;">WELCOME<br>CUSTOMERS</span>';
+            document.getElementById('loginHeader').innerHTML = "REGISTER";
+            document.querySelector('label[for="fullname"]').innerHTML = "Fullname：";
+            document.querySelector('label[for="chinese_name"]').innerHTML = "Chinese Name：";
+            document.querySelector('label[for="branch"]').innerHTML = "Branch：";
+            document.querySelector('label[for="department"]').innerHTML = "Department：";
+            document.querySelector('label[for="position"]').innerHTML = "Position：";
+            document.querySelector('label[for="erp_account"]').innerHTML = "ERP Account：";
+            document.querySelector('label[for="email"]').innerHTML = "Email：";
+            document.getElementById('registerButton').value = "REGISTER";
+            document.querySelector('.already-account').innerHTML = "Already have an account? <a href='login.html' id='loginLink'>Login</a>";
+        }
+
+        if (selectedLanguage === 'zh') {
+            changeToChinese();
+        } else {
+            changeToEnglish();
+        }
+
+        document.getElementById('languageSelector').addEventListener('change', function() {
+            const selectedLanguage = this.value;
+            if (selectedLanguage === 'zh') {
+                changeToChinese();
+            } else {
+                changeToVietnamese();
+            }
+            localStorage.setItem('selectedLanguage', selectedLanguage);
+        });
+        function showMessage(message) {
+            document.getElementById('message').innerHTML = message;
+        }
+    </script>
+</body>
+</html>

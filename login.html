@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <style>
+        body {
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #welcomeText {
+            color: red;
+            font-size: 45px;
+            text-align: center;
+        }
+
+
+        #loginButton {
+            background-color: blue;
+            color: yellow;
+            font-size: 18px;
+            width: 150px;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer; 
+            transition: background-color 0.3s ease;
+        }
+
+        #loginButton:hover {
+            background-color: #45a049;
+        }
+
+        .error-message {
+            color: red;
+            text-align: center;
+            display: none;
+            font-size: 40px;
+            margin-top: 30px;
+        }
+
+        label {
+            color: yellow;
+            font-size: 18px;
+        }
+        #loginHeader {
+            color: red;
+            font-size: 24px;
+        }
+
+        #noAccountText {
+            color: yellow;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center;"><span id="welcomeText">WELCOM<br>CUSTOMERS</span></h1>
+    <h2 id="loginHeader" style="font-size: 24px;">LOG IN</h2>
+    <form id="loginForm">
+        <label for="username" id="usernameLabel" style="font-size: 18px;">Username:</label><br>
+        <input type="text" id="username" name="username" required style="font-size: 18px; width: 300px;"><br>
+        <label for="password" id="passwordLabel" style="font-size: 18px;">Password:</label><br>
+        <input type="password" id="password" name="password" required style="font-size: 18px; width: 300px;"><br>
+        <input type="button" value="LOGIN" id="loginButton">
+    </form>
+    <p id="noAccountText" style="font-size: 18px;">No account yet? <a href="REGISTER.html" id="registerLink">REGISTER</a></p>
+
+    <div id="errorMessage" class="error-message"></div>
+
+    <script>
+
+        function getSavedLanguage() {
+            return localStorage.getItem('selectedLanguage');
+        }
+        
+        // Hàm thay đổi ngôn ngữ
+        function changeLanguage(language) {
+            if (language === 'vi') {
+                document.getElementById('welcomeText').innerHTML = '<span style="color: red; font-size: 45px;">WELCOME<br>CUSTOMERS</span>';
+                document.getElementById('loginHeader').innerText = 'LOG IN';
+                document.getElementById('usernameLabel').innerText = 'Username:';
+                document.getElementById('passwordLabel').innerText = 'Password:';
+                document.getElementById('loginButton').value = 'LOGIN';
+                document.getElementById('noAccountText').innerHTML = 'CNo account yet? <a href="REGISTER.html" id="registerLink">REGISTER</a>';
+                document.getElementById('errorMessage').innerText = 'Incorrect username or password.';
+            } else if (language === 'zh') {
+                document.getElementById('welcomeText').innerHTML = '<span style="color: red; font-size: 45px;">歡迎<br>客戶</span>';
+                document.getElementById('loginHeader').innerText = '登录';
+                document.getElementById('usernameLabel').innerText = '用户名：';
+                document.getElementById('passwordLabel').innerText = '密码：';
+                document.getElementById('loginButton').value = '登录';
+                document.getElementById('noAccountText').innerHTML = '没有账户？ <a href="REGISTER.html" id="registerLink">立即注册</a>';
+                document.getElementById('errorMessage').innerText = '用户名或密码不正确。';
+            }
+        }
+
+        document.getElementById('loginButton').addEventListener('click', function() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+            var language = getSavedLanguage();
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'login.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === XMLHttpRequest.DONE) {
+                    if (xhr.status === 200) {
+                        console.log(xhr.responseText);
+                        if (xhr.responseText.trim() === 'success') {
+                            localStorage.setItem('selectedLanguage', getSavedLanguage());
+                            window.location.href = "trangchu.html";
+                        } else {
+                            document.getElementById('errorMessage').style.display = 'block';
+                        }
+                    } else {
+                        console.error('Đã xảy ra lỗi: ' + xhr.status);
+                    }
+                }
+            };
+            xhr.send('username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password) + '&language=' + encodeURIComponent(language));
+        });
+
+        document.addEventListener('keydown', function() {
+            document.getElementById('errorMessage').style.display = 'none';
+        });
+        document.addEventListener('keypress', function(event) {
+            if (event.keyCode === 13 || event.which === 13) {
+                event.preventDefault();
+                document.getElementById('loginButton').click();
+            }
+        });
+
+        window.addEventListener('load', function() {
+            const savedLanguage = getSavedLanguage();
+            if (savedLanguage) {
+                changeLanguage(savedLanguage);
+            }
+        });
+    </script>
+</body>
+</html>
